@@ -243,7 +243,46 @@
           <clipPath id="a"><path fill="#fff" d="M0 0h982v239H0z" /></clipPath>
         </defs>
       </svg>
-      <h1>Hello, {{ title() }}</h1>
+      <h1>SmartFinance</h1>
+      <form (submit)="$event.preventDefault(); loadMovements(token.value)">
+        <label for="access-token">Token de acesso (teste local)</label>
+        <input #token id="access-token" type="password" autocomplete="off" [disabled]="state() === 'loading'" />
+        <button type="submit" [disabled]="state() === 'loading'">Carregar movimentações</button>
+      </form>
+      <button type="button" (click)="showOnlyExpenses.set(!showOnlyExpenses())">
+        {{ showOnlyExpenses() ? 'Mostrar todas' : 'Mostrar só despesas' }}
+      </button>
+      @if (state() === 'loading') {
+        <p role="status">Carregando movimentações...</p>
+      } @else if (state() === 'error') {
+        <p role="alert">{{ errorMessage() }}</p>
+      } @else if (state() === 'idle') {
+        <p>Cole um token para consultar suas movimentações.</p>
+      }
+      @if (state() === 'success') {
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Descrição</th>
+            <th scope="col">Valor</th>
+            <th scope="col">Tipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (movement of visibleMovements(); track movement.id) {
+            <tr>
+              <td>{{ movement.description }}</td>
+              <td>R$ {{ movement.amount }}</td>
+              <td>{{ movement.transactionType === 'INCOME' ? 'Receita' : 'Despesa' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3">Nenhuma movimentação encontrada.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      }
       <p>Congratulations! Your app is running. 🎉</p>
     </div>
     <div class="divider" role="separator" aria-label="Divider"></div>
