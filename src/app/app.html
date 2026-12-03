@@ -202,6 +202,7 @@
   }
 </style>
 
+@if (!registrationActive()) {
 <main class="main">
   <div class="content">
     <div class="left-side">
@@ -244,6 +245,7 @@
         </defs>
       </svg>
       <h1>SmartFinance</h1>
+      <p><a routerLink="/cadastro">Criar uma conta</a></p>
       <form (submit)="$event.preventDefault(); loadMovements(token.value)">
         <label for="access-token">Token de acesso (teste local)</label>
         <input #token id="access-token" type="password" autocomplete="off" [disabled]="state() === 'loading'" />
@@ -380,6 +382,7 @@
     </div>
   </div>
 </main>
+}
 
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
@@ -389,4 +392,4 @@
 <!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
-<router-outlet />
+<router-outlet (activate)="registrationActive.set(true)" (deactivate)="registrationActive.set(false)" />

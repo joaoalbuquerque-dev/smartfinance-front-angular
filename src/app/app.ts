@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 interface Movement {
   id: number;
@@ -20,7 +20,7 @@ interface Movement {
 }
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -28,6 +28,7 @@ interface Movement {
 export class App {
   private readonly http = inject(HttpClient);
   protected readonly title = signal('smartfinance-front');
+  protected readonly registrationActive = signal(false);
   protected readonly movements = signal<Movement[]>([]);
   protected readonly showOnlyExpenses = signal(false);
   protected readonly visibleMovements = computed(() =>
