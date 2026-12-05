@@ -1,7 +1,7 @@
 <div class="profile-page">
   <header>
     <a class="brand" routerLink="/">SmartFinance</a>
-    <nav aria-label="Navegação principal"><a routerLink="/">Visão geral</a><a routerLink="/perfil" aria-current="page">Meu perfil</a></nav>
+    <nav aria-label="Navegação principal"><a routerLink="/">Visão geral</a><a routerLink="/perfil" aria-current="page">Meu perfil</a>@if (auth.authenticated()) { <a href="http://localhost:8080/logout">Sair</a> }</nav>
   </header>
   <main>
     <p class="eyebrow">SUA CONTA</p>

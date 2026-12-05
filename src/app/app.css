@@ -14,7 +14,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #e38c00; outline-offs
 .topbar { background: #fff; border-bottom: 1px solid #d8e3e5; display: flex; align-items: center; gap: 3rem; padding: 1.1rem max(1.5rem, calc((100vw - 1100px) / 2)); }
 .brand { color: #145b60; font-weight: 700; font-size: 1.2rem; }
 .topbar a { font-weight: 600; text-decoration: none; }
-.topbar nav { display: flex; gap: 1.5rem; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
 .dashboard-content { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
 .subtitle, .hint { color: #4c606b; }
 .subtitle { margin-bottom: 2.5rem; }
@@ -33,4 +33,4 @@ td { font-size: .95rem; }
 .empty { padding: 1.5rem 0 .5rem; color: #4c606b; }
 .notice.error { border-color: #bd6464; color: #922222; }
 .notice button { margin: .25rem .5rem 0 0; }
-@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } .topbar { gap: 1.5rem; } .dashboard-content { padding-top: 2rem; } }
+@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } .topbar { gap: 1rem; flex-wrap: wrap; } .dashboard-content { padding-top: 2rem; } }
