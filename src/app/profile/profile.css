@@ -1,0 +1,27 @@
+:host { display: block; min-height: 100vh; color: #172c3a; background: #f4f7f8; font-family: Arial, sans-serif; }
+* { box-sizing: border-box; }
+header { background: #fff; border-bottom: 1px solid #d8e3e5; display: flex; align-items: center; gap: 3rem; padding: 1.1rem max(1.5rem, calc((100vw - 1100px) / 2)); }
+header a { color: #16565e; text-decoration: none; font-weight: 600; }
+.brand { font-size: 1.2rem; }
+nav { display: flex; gap: 1.5rem; }
+main { max-width: 1100px; margin: auto; padding: 3rem 1.5rem; }
+.eyebrow { color: #285e64; font-size: .75rem; font-weight: bold; letter-spacing: .12em; }
+h1 { font-size: 2.5rem; margin: .5rem 0 1.75rem; }
+h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
+.panel { max-width: 42rem; padding: 1.5rem; background: white; border: 1px solid #d8e3e5; border-radius: .75rem; }
+.hint { color: #4c606b; font-size: .9rem; line-height: 1.5; }
+form { display: grid; gap: .5rem; margin-top: 1.5rem; }
+label { font-weight: 600; margin-top: .75rem; }
+.optional { font-weight: 400; }
+input { width: 100%; padding: .7rem; border: 1px solid #596979; border-radius: .35rem; font: inherit; }
+input[readonly] { background: #f4f7f8; }
+form p { margin: 0; }
+button { width: fit-content; margin-top: 1rem; padding: .7rem 1rem; border: 1px solid #145b60; border-radius: .45rem; background: #145b60; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+button.secondary { background: white; color: #145b60; }
+button:disabled { background: #596979; cursor: wait; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e38c00; outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.error { color: #922222; }
+.success { color: #145b3c; }
+.feedback { margin: 1rem 0 0; }
+@media (max-width: 600px) { header { gap: 1.25rem; flex-wrap: wrap; } main { padding-top: 2rem; } }

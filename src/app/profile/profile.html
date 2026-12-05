@@ -1,0 +1,47 @@
+<div class="profile-page">
+  <header>
+    <a class="brand" routerLink="/">SmartFinance</a>
+    <nav aria-label="Navegação principal"><a routerLink="/">Visão geral</a><a routerLink="/perfil" aria-current="page">Meu perfil</a></nav>
+  </header>
+  <main>
+    <p class="eyebrow">SUA CONTA</p>
+    <h1>Meu perfil</h1>
+    @if (!auth.authenticated()) {
+      <section class="panel">
+        <p>Entre na sua conta para acessar o perfil.</p>
+        @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+        <button type="button" (click)="login()">Entrar</button>
+      </section>
+    } @else if (state() === 'loading' || state() === 'idle') {
+      <p class="panel" role="status">Carregando seu perfil...</p>
+    } @else if (state() === 'error') {
+      <section class="panel">
+        <p class="error" role="alert">{{ error() }}</p>
+        <div class="actions"><button type="button" (click)="retry()">Tentar novamente</button><button type="button" class="secondary" (click)="login()">Entrar novamente</button></div>
+      </section>
+    } @else if (profile(); as user) {
+      <section class="panel" aria-labelledby="profile-details">
+        <h2 id="profile-details">Dados pessoais</h2>
+        <p class="hint">Atualize seu nome ou escolha uma nova senha.</p>
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <label for="profile-name">Nome</label>
+          <input id="profile-name" formControlName="name" autocomplete="name" [attr.aria-invalid]="form.controls.name.invalid && form.controls.name.touched" [attr.aria-describedby]="form.controls.name.invalid && form.controls.name.touched ? 'name-error' : null" />
+          @if (form.controls.name.invalid && form.controls.name.touched) { <p id="name-error" class="error">Informe seu nome.</p> }
+
+          <label for="profile-email">E-mail</label>
+          <input id="profile-email" type="email" [value]="user.email" readonly aria-describedby="email-help" />
+          <p id="email-help" class="hint">O e-mail não pode ser alterado nesta tela.</p>
+
+          <label for="profile-password">Nova senha <span class="optional">(opcional)</span></label>
+          <input id="profile-password" type="password" formControlName="password" autocomplete="new-password" [attr.aria-invalid]="form.controls.password.invalid && form.controls.password.touched" aria-describedby="password-help" />
+          <p id="password-help" class="hint">Deixe em branco para manter a senha atual. Uma nova senha deve ter pelo menos 6 caracteres.</p>
+          @if (form.controls.password.invalid && form.controls.password.touched) { <p class="error">A nova senha deve ter pelo menos 6 caracteres.</p> }
+
+          <button type="submit" [disabled]="saving()">{{ saving() ? 'Salvando...' : 'Salvar alterações' }}</button>
+        </form>
+        @if (error()) { <p class="error feedback" role="alert">{{ error() }}</p> }
+        @if (success()) { <p class="success feedback" role="status">{{ success() }}</p> }
+      </section>
+    }
+  </main>
+</div>

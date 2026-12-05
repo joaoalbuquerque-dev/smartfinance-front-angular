@@ -9,4 +9,8 @@ export const routes: Routes = [
     path: 'cadastro',
     loadComponent: () => import('./register/register').then((module) => module.Register),
   },
+  {
+    path: 'perfil',
+    loadComponent: () => import('./profile/profile').then((module) => module.Profile),
+  },
 ];
